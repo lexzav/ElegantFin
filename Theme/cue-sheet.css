@@ -21,10 +21,42 @@
     --textColor: #e5ded4;
     --dimTextColor: #bdb5af;
 }
-.skinHeader .headerTabs.sectionTabs .emby-tabs-slider {
-    background: #232122ee;
+/* Group Jellyfin's native tabs without moving the logo or header actions. */
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs {
+    align-self: center;
+    justify-content: center;
+    max-width: 100%;
+}
+.skinHeader.noHomeButtonHeader .headerTabs .emby-tabs-slider {
+    box-sizing: border-box;
+    display: flex;
+    width: max-content;
+    margin-inline: auto;
+    padding: .24em;
+    gap: .15em;
+    background: #232223f5;
+    border: 1px solid #ffffff1c;
     border-radius: 4em;
-    box-shadow: 0 .4em 1.4em #0005;
+    box-shadow: 0 .35em 1.1em #0005;
+}
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button {
+    margin: 0;
+    padding-inline: clamp(.75em, 2vw, 1.45em);
+    background: transparent;
+    color: var(--dimTextColor);
+    border-radius: 4em;
+}
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button-active,
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button:hover {
+    background: #403e40;
+    color: var(--textColor);
+}
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button:focus-visible {
+    outline: .13em solid var(--highlightOutlineColor);
+    outline-offset: -.16em;
+}
+@media (max-width: 30em) {
+    .skinHeader.noHomeButtonHeader .headerTabs .emby-tab-button::before {display:none}
 }
 .libraryPage .cardScalable, .libraryPage .cardImageContainer,
 .detailPageWrapperContainer .cardScalable {border-radius: .9em; overflow: hidden}
@@ -67,7 +99,12 @@
     text-decoration:none;
     cursor:pointer;
 }
-.efCue .efCueHero {min-height:clamp(21em,32vw,39em);padding:1.8em 3vw}
+.efCue .efCueHero {
+    box-sizing: border-box;
+    min-height: clamp(21em,32vw,39em);
+    align-items: flex-end;
+    padding: 1.8em 3vw clamp(2em,4vw,4.5em);
+}
 .efCue img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .efCue .efCuePortrait img {left:52%;width:48%;object-fit:contain}
 .efCueHero::before,.efCueTile::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121114fa,#121114aa 45%,#11101522 90%),linear-gradient(0deg,#11101580,transparent)}
