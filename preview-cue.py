@@ -4,7 +4,7 @@ import json
 
 theme = Path(__file__).resolve().parent / "Theme"
 css = "\n".join((theme / name).read_text(encoding="utf-8") for name in (
-    "ElegantFin-jellyfin-theme-build-latest-minified.css", "cue-sheet.css"
+    "ElegantFin-jellyfin-theme-build-latest-minified.css", "cue-sheet.css", "cue-adaptive.css"
 ))
 print("""(() => {
     if (!document.querySelector('#indexPage') || !window.ApiClient?.getCurrentUserId?.()) {
