@@ -1,0 +1,155 @@
+/* Load after ElegantFin. The existing theme handles player and library layout. */
+:root {
+    --darkerGradientPoint: #100f10;
+    --lighterGradientPoint: #191718;
+    --darkerGradientPointAlpha: #100f10ed;
+    --lighterGradientPointAlpha: #191718ed;
+    --headerColor: #181719ed;
+    --headerColorGradient: linear-gradient(#111012f5 30%, transparent);
+    --headerColorGradientAlt: linear-gradient(#111012fa, transparent);
+    --drawerColor: #191719fa;
+    --borderColor: #484344;
+    --darkerBorderColor: #332e30;
+    --selectorBackgroundColor: #383536;
+    --selectorBackgroundColorAlpha: #383536aa;
+    --activeColor: #327489;
+    --activeColorAlpha: #327489e0;
+    --uiAccentColor: #96cbd5;
+    --highlightOutlineColor: #a1dae5;
+    --btnMiniPlayColor: #346979;
+    --btnMiniPlayBorderColor: #79b4c7;
+    --textColor: #e5ded4;
+    --dimTextColor: #bdb5af;
+}
+/* Group Jellyfin's native tabs without moving the logo or header actions. */
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs {
+    align-self: center;
+    justify-content: center;
+    max-width: 100%;
+}
+.skinHeader.noHomeButtonHeader .headerTabs .emby-tabs-slider {
+    box-sizing: border-box;
+    display: flex;
+    width: max-content;
+    margin-inline: auto;
+    padding: .24em;
+    gap: .15em;
+    background: #232223f5;
+    border: 1px solid #ffffff1c;
+    border-radius: 4em;
+    box-shadow: 0 .35em 1.1em #0005;
+}
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button {
+    margin: 0;
+    padding-inline: clamp(.75em, 2vw, 1.45em);
+    background: transparent;
+    color: var(--dimTextColor);
+    border-radius: 4em;
+}
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button-active,
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button:hover {
+    background: #403e40;
+    color: var(--textColor);
+}
+.skinHeader.noHomeButtonHeader .headerTabs.sectionTabs .emby-tab-button:focus-visible {
+    outline: .13em solid var(--highlightOutlineColor);
+    outline-offset: -.16em;
+}
+@media (max-width: 30em) {
+    .skinHeader.noHomeButtonHeader .headerTabs .emby-tab-button::before {display:none}
+}
+.libraryPage .cardScalable, .libraryPage .cardImageContainer,
+.detailPageWrapperContainer .cardScalable {border-radius: .9em; overflow: hidden}
+.detailPageWrapperContainer .detailPagePrimaryContainer {
+    background: linear-gradient(110deg,#161518de,#17171980);
+    border-radius: 1.3em;
+}
+.detailPageWrapperContainer .mainDetailButtons .emby-button {border-radius: 2em}
+.efCue {
+    --cue-light: #90cbd8;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(12em, 1fr);
+    gap: .75em;
+    margin: 1.2em var(--sidePadding, 3.3%) 2em;
+    color: var(--textColor,#e5ded4);
+}
+.efCue::before {
+    content: "";
+    position:absolute;
+    inset:-.6em;
+    z-index:-1;
+    background:radial-gradient(ellipse at 25% 25%,var(--cue-light),transparent 72%);
+    opacity:.32;
+    filter:blur(1.25em);
+    pointer-events:none;
+}
+.efCue .efCueHero,.efCue .efCueTile {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    border:0;
+    border-radius:1.15em;
+    text-align:start;
+    background:#181719;
+    color:inherit;
+    text-decoration:none;
+    cursor:pointer;
+}
+.efCue .efCueHero {
+    box-sizing: border-box;
+    min-height: clamp(21em,32vw,39em);
+    align-items: flex-end;
+    padding: 1.8em 3vw clamp(2em,4vw,4.5em);
+}
+.efCue img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.efCue .efCuePortrait img {left:52%;width:48%;object-fit:contain}
+.efCueHero::before,.efCueTile::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121114fa,#121114aa 45%,#11101522 90%),linear-gradient(0deg,#11101580,transparent)}
+.efCueCopy {max-width:75%}
+.efCueCopy small {color:var(--cue-light);letter-spacing:.13em;font-weight:650}
+.efCueCopy h2 {
+    font:900 clamp(2em,4.4vw,5.5em)/1 "Avenir Next Condensed","Inter",sans-serif;
+    margin:.2em 0;
+    text-transform:uppercase;
+    letter-spacing:-.045em;
+    overflow-wrap:anywhere;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:3;
+    overflow:hidden;
+}
+.efCueCopy p {margin:.75em 0 1.6em;color:#ddd6ce}
+.efCueCopy span {display:inline-block;padding:.7em 1em;background:#262528ec;border-radius:.65em;font-weight:600}
+.efCueRail:not([hidden]) {display:flex;flex-direction:column;gap:.55em}
+.efCue .efCueTile {flex:1;min-width:0;min-height:4em;padding:.8em;align-items:end;font:inherit;border-radius:.8em}
+.efCueTile::before {background:linear-gradient(0deg,#080a0df2,transparent 100%)}
+.efCueTile span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.efCueTile[aria-pressed=true] span {color:var(--cue-light)}
+.efCueTile i {position:absolute;inset:auto .7em .32em;height:.13em;background:var(--cue-light);transform-origin:left;transform:scaleX(0)}
+.efCue :is(a,button):focus-visible {outline:.2em solid var(--cue-light);outline-offset:.13em}
+.efCue:has(.efCueRail[hidden]) {grid-template-columns:minmax(0,1fr)}
+@media (max-width:44em) {
+    .efCue {grid-template-columns:minmax(0,1fr)}
+    .efCueCopy {max-width:95%}
+    .efCueRail:not([hidden]) {flex-direction:row}
+    .efCue .efCueTile {padding:.55em;font-size:.85em}
+    .efCue .efCueHero {min-height:clamp(14em,42svh,26em);align-items:end;padding:1.2em}
+}
+@media (orientation:landscape) and (max-height:32em) {
+    .efCue .efCueHero {min-height:13em;padding:1em}
+    .efCue .efCueTile {min-height:2.6em;padding:.5em}
+}
+@keyframes cueReveal {from {opacity:.3;transform:scale(1.04)} to {opacity:1;transform:scale(1)}}
+@keyframes cueGlow {to {transform:translateX(.5em);opacity:.5}}
+@media (prefers-reduced-motion:no-preference) {
+    .efCueHero img {animation:cueReveal .55s ease-out}
+    .efCue::before {animation:cueGlow 12s ease-in-out infinite alternate}
+    .efCueTile img {transition:transform .35s ease-out}
+    .efCueTile[aria-pressed=true] img {transform:scale(1.07)}
+    .detailPageWrapperContainer .detailPagePrimaryContainer {animation:cueReveal .3s ease-out}
+}
+
+.efCueHero,.efCueCopy,.efCueRail,.efCueTile {min-width:0}
